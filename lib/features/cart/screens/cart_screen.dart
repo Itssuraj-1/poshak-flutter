@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../widgets/cart_item_tile.dart';
 
 class CartScreen extends StatefulWidget {
@@ -49,12 +50,18 @@ class _CartScreenState extends State<CartScreen> {
     if (code == 'POSHAK10') {
       setState(() => _discount = _subtotal * 0.10);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Coupon POSHAK10 applied (10% off)!')),
+        const SnackBar(
+          backgroundColor: AppColors.primaryDark,
+          content: Text('Coupon POSHAK10 applied (10% off)!'),
+        ),
       );
     } else {
       setState(() => _discount = 0);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid coupon code')),
+        const SnackBar(
+          backgroundColor: AppColors.primaryDark,
+          content: Text('Invalid coupon code'),
+        ),
       );
     }
   }
@@ -64,9 +71,11 @@ class _CartScreenState extends State<CartScreen> {
     setState(() => _cartItems.removeAt(index));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        backgroundColor: AppColors.primaryDark,
         content: Text('${removed.name} removed from cart'),
         action: SnackBarAction(
           label: 'Undo',
+          textColor: AppColors.background,
           onPressed: () => setState(() => _cartItems.insert(index, removed)),
         ),
       ),
@@ -82,9 +91,24 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Cart'),
+        title: const Text(
+          'Cart',
+          style: TextStyle(
+            color: AppColors.textDark,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         centerTitle: true,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.textDark,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: AppColors.border),
+        ),
       ),
       body: _cartItems.isEmpty
           ? const Center(
@@ -94,10 +118,25 @@ class _CartScreenState extends State<CartScreen> {
                   Icon(
                     Icons.shopping_cart_outlined,
                     size: 72,
-                    color: Colors.grey,
+                    color: AppColors.textGrey,
                   ),
                   SizedBox(height: 12),
-                  Text('Your cart is empty', style: TextStyle(fontSize: 18)),
+                  Text(
+                    'Your cart is empty',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textDark,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Add clothes to see them here',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textGrey,
+                    ),
+                  ),
                 ],
               ),
             )
@@ -105,6 +144,7 @@ class _CartScreenState extends State<CartScreen> {
               children: [
                 Expanded(
                   child: ListView.builder(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
                     itemCount: _cartItems.length,
                     itemBuilder: (context, index) {
                       final item = _cartItems[index];
@@ -131,10 +171,13 @@ class _CartScreenState extends State<CartScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.card,
+                    border: const Border(
+                      top: BorderSide(color: AppColors.border),
+                    ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.06),
+                        color: AppColors.textDark.withValues(alpha: 0.06),
                         blurRadius: 10,
                         offset: const Offset(0, -3),
                       ),
@@ -149,11 +192,31 @@ class _CartScreenState extends State<CartScreen> {
                             Expanded(
                               child: TextField(
                                 controller: _couponController,
+                                style: const TextStyle(color: AppColors.textDark),
                                 decoration: InputDecoration(
                                   hintText: 'Apply Coupon Code (e.g. POSHAK10)',
+                                  hintStyle: const TextStyle(
+                                    color: AppColors.textGrey,
+                                    fontSize: 13,
+                                  ),
+                                  filled: true,
+                                  fillColor: AppColors.field,
                                   isDense: true,
-                                  border: OutlineInputBorder(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 12,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.border,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.primary,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -161,11 +224,23 @@ class _CartScreenState extends State<CartScreen> {
                             const SizedBox(width: 8),
                             ElevatedButton(
                               onPressed: _applyCoupon,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primaryDark,
+                                foregroundColor: AppColors.card,
+                                elevation: 0,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
                               child: const Text('Apply'),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 14),
                         _summaryRow(
                           'Subtotal',
                           'Rs. ${_subtotal.toStringAsFixed(0)}',
@@ -182,14 +257,15 @@ class _CartScreenState extends State<CartScreen> {
                           _summaryRow(
                             'Discount',
                             '- Rs. ${_discount.toStringAsFixed(0)}',
-                            valueColor: Colors.green,
+                            valueColor: Colors.green.shade700,
                           ),
                         ],
-                        const Divider(height: 20),
+                        const Divider(height: 22, color: AppColors.border),
                         _summaryRow(
                           'Total',
                           'Rs. ${_total.toStringAsFixed(0)}',
                           isBold: true,
+                          valueColor: AppColors.primaryDark,
                         ),
                         const SizedBox(height: 14),
                         SizedBox(
@@ -205,13 +281,30 @@ class _CartScreenState extends State<CartScreen> {
                                     // TODO: Navigate to 5.5 CheckoutScreen with selectedItems & _total
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
+                                        backgroundColor: AppColors.primaryDark,
                                         content: Text(
                                           'Proceeding to checkout (${selectedItems.length} items)',
                                         ),
                                       ),
                                     );
                                   },
-                            child: const Text('Proceed to Checkout'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              foregroundColor: AppColors.card,
+                              disabledBackgroundColor: AppColors.border,
+                              disabledForegroundColor: AppColors.textGrey,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: const Text(
+                              'Proceed to Checkout',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -229,15 +322,25 @@ class _CartScreenState extends State<CartScreen> {
     bool isBold = false,
     Color? valueColor,
   }) {
-    final style = TextStyle(
-      fontSize: isBold ? 16 : 14,
-      fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: style),
-        Text(value, style: style.copyWith(color: valueColor)),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: isBold ? 16 : 14,
+            fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+            color: isBold ? AppColors.textDark : AppColors.textGrey,
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: isBold ? 16 : 14,
+            fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
+            color: valueColor ?? AppColors.textDark,
+          ),
+        ),
       ],
     );
   }
