@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class CartItem {
   final String id;
@@ -44,10 +45,13 @@ class CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -56,6 +60,9 @@ class CartItemTile extends StatelessWidget {
             Checkbox(
               value: item.isSelected,
               onChanged: onSelectedChanged,
+              activeColor: AppColors.primary,
+              checkColor: AppColors.card,
+              side: const BorderSide(color: AppColors.border, width: 1.5),
             ),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
@@ -67,8 +74,8 @@ class CartItemTile extends StatelessWidget {
                 errorBuilder: (context, error, stackTrace) => Container(
                   width: 75,
                   height: 90,
-                  color: Colors.grey.shade200,
-                  child: const Icon(Icons.checkroom, color: Colors.grey),
+                  color: AppColors.field,
+                  child: const Icon(Icons.checkroom, color: AppColors.textGrey),
                 ),
               ),
             ),
@@ -84,6 +91,7 @@ class CartItemTile extends StatelessWidget {
                         child: Text(
                           item.name,
                           style: const TextStyle(
+                            color: AppColors.textDark,
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
                           ),
@@ -105,7 +113,10 @@ class CartItemTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Color: ${item.color}  |  Size: ${item.size}',
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                    style: const TextStyle(
+                      color: AppColors.textGrey,
+                      fontSize: 13,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -123,25 +134,32 @@ class CartItemTile extends StatelessWidget {
                       Text(
                         'Rs. ${item.totalPrice.toStringAsFixed(0)}',
                         style: const TextStyle(
+                          color: AppColors.primaryDark,
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey.shade300),
+                          color: AppColors.field,
+                          border: Border.all(color: AppColors.border),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
                           children: [
                             InkWell(
                               onTap: onDecrement,
+                              borderRadius: BorderRadius.circular(8),
                               child: const Padding(
                                 padding: EdgeInsets.symmetric(
                                   horizontal: 8,
                                   vertical: 4,
                                 ),
-                                child: Icon(Icons.remove, size: 16),
+                                child: Icon(
+                                  Icons.remove,
+                                  size: 16,
+                                  color: AppColors.textDark,
+                                ),
                               ),
                             ),
                             Padding(
@@ -149,18 +167,24 @@ class CartItemTile extends StatelessWidget {
                               child: Text(
                                 '${item.quantity}',
                                 style: const TextStyle(
+                                  color: AppColors.textDark,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
                             InkWell(
                               onTap: onIncrement,
+                              borderRadius: BorderRadius.circular(8),
                               child: const Padding(
                                 padding: EdgeInsets.symmetric(
                                   horizontal: 8,
                                   vertical: 4,
                                 ),
-                                child: Icon(Icons.add, size: 16),
+                                child: Icon(
+                                  Icons.add,
+                                  size: 16,
+                                  color: AppColors.textDark,
+                                ),
                               ),
                             ),
                           ],
