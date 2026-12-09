@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/state_manager.dart';
+import 'package:poshak_flutter/core/widgets/custom_button.dart';
+import 'package:poshak_flutter/features/products/screens/product_view.dart';
+
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import 'register_screen.dart';
 
@@ -82,7 +86,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  CustomButton(text: 'Login', onPressed: () {}),
+                  CustomButton(
+                    text: 'Login',
+                    onPressed: () {
+                      Get.off(const ProductView());
+                    },
+                  ),
                   const SizedBox(height: 20),
                   const Row(
                     children: [
