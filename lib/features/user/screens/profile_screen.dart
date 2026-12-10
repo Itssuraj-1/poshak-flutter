@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import 'login_screen.dart';
 import 'personal_info_screen.dart';
+import '../../../core/widgets/bottom_navigation.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -21,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: const BottomNavigation(currentIndex: 3),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
