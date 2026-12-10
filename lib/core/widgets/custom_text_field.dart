@@ -6,6 +6,8 @@ class CustomTextField extends StatefulWidget {
   final String hint;
   final IconData icon;
   final bool isPassword;
+  final String? initialValue;
+  final TextInputType? keyboardType;
 
   const CustomTextField({
     super.key,
@@ -13,6 +15,8 @@ class CustomTextField extends StatefulWidget {
     required this.hint,
     required this.icon,
     this.isPassword = false,
+    this.initialValue,
+    this.keyboardType,
   });
 
   @override
@@ -21,17 +25,36 @@ class CustomTextField extends StatefulWidget {
 
 class _CustomTextFieldState extends State<CustomTextField> {
   bool _hidden = true;
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialValue);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label,
-            style: const TextStyle(
-                fontWeight: FontWeight.w600, color: AppColors.textDark)),
+        Text(
+          widget.label,
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            color: AppColors.textDark,
+          ),
+        ),
         const SizedBox(height: 6),
         TextField(
+          controller: _controller,
+          keyboardType: widget.keyboardType,
           obscureText: widget.isPassword && _hidden,
           decoration: InputDecoration(
             hintText: widget.hint,
@@ -40,8 +63,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                        _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: AppColors.textGrey),
+                      _hidden
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: AppColors.textGrey,
+                    ),
                     onPressed: () => setState(() => _hidden = !_hidden),
                   )
                 : null,
