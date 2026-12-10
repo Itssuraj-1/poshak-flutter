@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/products/controller/trending_cloth_controller.dart';
+import 'package:poshak_flutter/features/products/screens/product_detail.dart';
+import 'package:poshak_flutter/features/products/screens/trending_product_view.dart';
 
 class TrendingCloth extends StatelessWidget {
   const new({super.key});
@@ -23,7 +25,9 @@ class TrendingCloth extends StatelessWidget {
               ),
             ),
             GestureDetector(
-              onTap: () {},
+              onTap: () {
+                Get.to(TrendingProductView());
+              },
               child: Text(
                 "See All",
                 style: TextStyle(fontSize: 14, color: AppColors.primaryDark),
@@ -44,7 +48,9 @@ class TrendingCloth extends StatelessWidget {
           itemBuilder: (context, index) {
             final cloth = clothController.cloth[index];
             return GestureDetector(
-              onTap: () {},
+              onTap: () {
+                Get.to(ProductDetailScreen(cloth: cloth));
+              },
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -74,33 +80,36 @@ class TrendingCloth extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Rs ${cloth.rate}",
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryDark,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Rs ${cloth.rate}",
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primaryDark,
+                            ),
                           ),
-                        ),
 
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 16,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              cloth.rating.toString(),
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ],
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.star,
+                                color: Colors.amber,
+                                size: 16,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                cloth.rating.toString(),
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
