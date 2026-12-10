@@ -12,22 +12,14 @@ class BottomNavigation extends StatelessWidget {
   void _onSelected(int index) {
     if (index == currentIndex) return;
 
-    switch (index) {
-      case 0:
-        Get.offAll(() => const ProductView(),
-            transition: Transition.noTransition);
-        break;
-      case 1:
-        // TODO (Biplov): open the Shop page
-        break;
-      case 2:
-        // TODO (Suyog): open the Wishlist page
-        break;
-      case 3:
-        Get.offAll(() => const ProfileScreen(),
-            transition: Transition.noTransition);
-        break;
+    if (index == 0) {
+      Get.offAll(() => const ProductView(),
+          transition: Transition.noTransition);
+    } else if (index == 3) {
+      Get.offAll(() => const ProfileScreen(),
+          transition: Transition.noTransition);
     }
+    // Shop (1) and Wishlist (2) are for Biplov and Suyog to add later
   }
 
   @override

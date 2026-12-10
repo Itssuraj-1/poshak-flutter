@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import 'login_screen.dart';
 import 'personal_info_screen.dart';
-import '../../../core/widgets/bottom_navigation.dart';
+import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
