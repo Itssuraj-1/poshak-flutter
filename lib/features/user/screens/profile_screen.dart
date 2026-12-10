@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/theme/app_colors.dart';
 import 'login_screen.dart';
+import 'personal_info_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -11,9 +13,13 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: const Text('Profile',
-            style: TextStyle(
-                fontWeight: FontWeight.bold, color: AppColors.primaryDark)),
+        title: const Text(
+          'Profile',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: AppColors.primaryDark,
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -33,21 +39,29 @@ class ProfileScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 36,
                     backgroundColor: AppColors.primary,
-                    child: Text('S',
-                        style: TextStyle(
-                            fontSize: 28,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold)),
+                    child: Text(
+                      'S',
+                      style: TextStyle(
+                        fontSize: 28,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                   SizedBox(height: 12),
-                  Text('Suraj Thapa',
-                      style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textDark)),
+                  Text(
+                    'Suraj Thapa',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
+                    ),
+                  ),
                   SizedBox(height: 4),
-                  Text('suraj@example.com',
-                      style: TextStyle(color: AppColors.textGrey)),
+                  Text(
+                    'suraj@example.com',
+                    style: TextStyle(color: AppColors.textGrey),
+                  ),
                 ],
               ),
             ),
@@ -62,7 +76,14 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _menuTile(Icons.person_outline, 'Personal Information', () {}),
+                  _menuTile(Icons.person_outline, 'Personal Information', () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const PersonalInfoScreen(),
+                      ),
+                    );
+                  }),
                   const Divider(height: 1),
                   _menuTile(Icons.shopping_bag_outlined, 'My Orders', () {}),
                   const Divider(height: 1),
@@ -84,13 +105,19 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _menuTile(IconData icon, String title, VoidCallback onTap,
-      {bool isLogout = false}) {
+  Widget _menuTile(
+    IconData icon,
+    String title,
+    VoidCallback onTap, {
+    bool isLogout = false,
+  }) {
     final color = isLogout ? Colors.red.shade700 : AppColors.textDark;
     return ListTile(
       leading: Icon(icon, color: isLogout ? color : AppColors.primary),
-      title: Text(title,
-          style: TextStyle(fontWeight: FontWeight.w600, color: color)),
+      title: Text(
+        title,
+        style: TextStyle(fontWeight: FontWeight.w600, color: color),
+      ),
       trailing: isLogout
           ? null
           : const Icon(Icons.chevron_right, color: AppColors.textGrey),
