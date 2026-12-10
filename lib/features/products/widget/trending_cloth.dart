@@ -4,19 +4,22 @@ import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/products/controller/trending_cloth_controller.dart';
 import 'package:poshak_flutter/features/products/screens/product_detail.dart';
 import 'package:poshak_flutter/features/products/screens/trending_product_view.dart';
+import 'package:poshak_flutter/features/wishlist/controller/wishlist_controller.dart';
 
 class TrendingCloth extends StatelessWidget {
-  const new({super.key});
+  const TrendingCloth({super.key});
 
   @override
   Widget build(BuildContext context) {
     final clothController = Get.find<TrendingClothController>();
+    final wishlistController = Get.find<WishlistController>();
+
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
+            const Text(
               "Trending Now",
               style: TextStyle(
                 fontSize: 20,
@@ -26,7 +29,7 @@ class TrendingCloth extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                Get.to(TrendingProductView());
+                Get.to(() => TrendingProductView());
               },
               child: Text(
                 "See All",
@@ -47,9 +50,10 @@ class TrendingCloth extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final cloth = clothController.cloth[index];
+
             return GestureDetector(
               onTap: () {
-                Get.to(ProductDetailScreen(cloth: cloth));
+                Get.to(() => ProductDetailScreen(cloth: cloth));
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -61,10 +65,42 @@ class TrendingCloth extends StatelessWidget {
                     Expanded(
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          cloth.clothImage,
-                          width: double.infinity,
-                          fit: BoxFit.fill,
+                        child: Stack(
+                          children: [
+                            Image.asset(
+                              cloth.clothImage,
+                              width: double.infinity,
+                              height: double.infinity,
+                              fit: BoxFit.fill,
+                            ),
+                            Positioned(
+                              top: 8,
+                              right: 8,
+                              child: Obx(() {
+                                final isFavourite = wishlistController
+                                    .isInWishlist(cloth);
+
+                                return IconButton(
+                                  onPressed: () async {
+                                    await wishlistController.toggleWishlist(
+                                      cloth,
+                                    );
+                                  },
+                                  icon: Icon(
+                                    isFavourite
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    color: isFavourite
+                                        ? Colors.red
+                                        : Colors.grey,
+                                  ),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                  ),
+                                );
+                              }),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -93,7 +129,6 @@ class TrendingCloth extends StatelessWidget {
                               color: AppColors.primaryDark,
                             ),
                           ),
-
                           Row(
                             children: [
                               const Icon(

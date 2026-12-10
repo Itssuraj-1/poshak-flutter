@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/products/screens/product_view.dart';
 import 'package:poshak_flutter/features/user/screens/profile_screen.dart';
+import 'package:poshak_flutter/features/wishlist/screens/wishlist_screen.dart';
 
 class BottomNavigation extends StatelessWidget {
   final int currentIndex;
@@ -13,13 +14,20 @@ class BottomNavigation extends StatelessWidget {
     if (index == currentIndex) return;
 
     if (index == 0) {
-      Get.offAll(() => const ProductView(),
-          transition: Transition.noTransition);
+      Get.offAll(
+        () => const ProductView(),
+        transition: Transition.noTransition,
+      );
+    } else if (index == 2) {
+      Get.to(() => const WishlistScreen(), transition: Transition.noTransition);
     } else if (index == 3) {
-      Get.offAll(() => const ProfileScreen(),
-          transition: Transition.noTransition);
+      Get.offAll(
+        () => const ProfileScreen(),
+        transition: Transition.noTransition,
+      );
     }
-    // Shop (1) and Wishlist (2) are for Biplov and Suyog to add later
+
+    // Shop navigation is still under development.
   }
 
   @override
