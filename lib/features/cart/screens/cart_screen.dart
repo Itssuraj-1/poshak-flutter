@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../widgets/cart_item_tile.dart';
 
@@ -11,7 +12,7 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final TextEditingController _couponController = TextEditingController();
-  double _discount = 0;
+  bool _couponApplied = false;
   static const double _shippingFee = 100;
 
   final List<CartItem> _cartItems = [
@@ -35,9 +36,15 @@ class _CartScreenState extends State<CartScreen> {
     ),
   ];
 
-  double get _subtotal => _cartItems
-      .where((item) => item.isSelected)
-      .fold(0, (sum, item) => sum + item.totalPrice);
+  // Out-of-stock items can't be bought, so they never count toward totals.
+  List<CartItem> get _selectedItems =>
+      _cartItems.where((item) => item.isSelected && item.inStock).toList();
+
+  double get _subtotal =>
+      _selectedItems.fold(0, (sum, item) => sum + item.totalPrice);
+
+  // Recomputed live so the discount follows quantity/selection changes.
+  double get _discount => _couponApplied ? _subtotal * 0.10 : 0;
 
   double get _total {
     if (_subtotal == 0) return 0;
@@ -48,7 +55,7 @@ class _CartScreenState extends State<CartScreen> {
   void _applyCoupon() {
     final code = _couponController.text.trim().toUpperCase();
     if (code == 'POSHAK10') {
-      setState(() => _discount = _subtotal * 0.10);
+      setState(() => _couponApplied = true);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: AppColors.primaryDark,
@@ -56,7 +63,7 @@ class _CartScreenState extends State<CartScreen> {
         ),
       );
     } else {
-      setState(() => _discount = 0);
+      setState(() => _couponApplied = false);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: AppColors.primaryDark,
@@ -76,7 +83,14 @@ class _CartScreenState extends State<CartScreen> {
         action: SnackBarAction(
           label: 'Undo',
           textColor: AppColors.background,
-          onPressed: () => setState(() => _cartItems.insert(index, removed)),
+          onPressed: () {
+            if (!mounted) return;
+            // Other items may have been removed since, so clamp the index.
+            setState(
+              () =>
+                  _cartItems.insert(index.clamp(0, _cartItems.length), removed),
+            );
+          },
         ),
       ),
     );
@@ -132,10 +146,7 @@ class _CartScreenState extends State<CartScreen> {
                   SizedBox(height: 4),
                   Text(
                     'Add clothes to see them here',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textGrey,
-                    ),
+                    style: TextStyle(fontSize: 14, color: AppColors.textGrey),
                   ),
                 ],
               ),
@@ -192,7 +203,9 @@ class _CartScreenState extends State<CartScreen> {
                             Expanded(
                               child: TextField(
                                 controller: _couponController,
-                                style: const TextStyle(color: AppColors.textDark),
+                                style: const TextStyle(
+                                  color: AppColors.textDark,
+                                ),
                                 decoration: InputDecoration(
                                   hintText: 'Apply Coupon Code (e.g. POSHAK10)',
                                   hintStyle: const TextStyle(
@@ -275,9 +288,7 @@ class _CartScreenState extends State<CartScreen> {
                             onPressed: _subtotal == 0
                                 ? null
                                 : () {
-                                    final selectedItems = _cartItems
-                                        .where((i) => i.isSelected)
-                                        .toList();
+                                    final selectedItems = _selectedItems;
                                     // TODO: Navigate to 5.5 CheckoutScreen with selectedItems & _total
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(

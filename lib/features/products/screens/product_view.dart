@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 import 'package:poshak_flutter/features/products/widget/promo_banner.dart';
@@ -40,7 +42,7 @@ class ProductView extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () => Get.to(() => const CartScreen()),
             icon: Icon(
               Icons.shopping_cart_outlined,
               color: AppColors.primaryDark,
