@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../controller/wishlist_controller.dart';
+
+class WishlistScreen extends StatelessWidget {
+  const WishlistScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final WishlistController controller = Get.find<WishlistController>();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Wishlist'), centerTitle: true),
+      body: Obx(() {
+        if (controller.wishlistItems.isEmpty) {
+          return const Center(
+            child: Text(
+              'Your Wishlist is Empty',
+              style: TextStyle(fontSize: 18),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          itemCount: controller.wishlistItems.length,
+          itemBuilder: (context, index) {
+            final product = controller.wishlistItems[index];
+
+            return ListTile(
+              leading: Image.asset(
+                product.clothImage,
+                width: 60,
+                height: 60,
+                fit: BoxFit.cover,
+              ),
+              title: Text(product.clothName),
+              subtitle: Text('Rs. ${product.rate.toStringAsFixed(0)}'),
+              trailing: IconButton(
+                icon: const Icon(Icons.favorite, color: Colors.red),
+                onPressed: () async {
+                  await controller.removeFromWishlist(product);
+                },
+              ),
+            );
+          },
+        );
+      }),
+    );
+  }
+}
