@@ -90,7 +90,10 @@ class PersonalInfoScreen extends StatelessWidget {
                 text: 'Save Changes',
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Profile updated')),
+                    const SnackBar(
+                      duration: Duration(seconds: 3),
+                      content: Text('Profile updated'),
+                    ),
                   );
                 },
               ),

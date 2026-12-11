@@ -335,8 +335,10 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
                           ..hideCurrentSnackBar()
                           ..showSnackBar(
                             SnackBar(
+                              duration: const Duration(seconds: 3),
                               backgroundColor: primaryColor,
                               content: Text('${cloth.clothName} added to cart'),
+                              persist: false,
                               action: SnackBarAction(
                                 label: 'View Cart',
                                 textColor: Colors.white,

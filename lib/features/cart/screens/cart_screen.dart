@@ -43,6 +43,7 @@ class _CartScreenState extends State<CartScreen> {
       setState(() => _couponApplied = true);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
+          duration: Duration(seconds: 3),
           backgroundColor: AppColors.primaryDark,
           content: Text('Coupon POSHAK10 applied (10% off)!'),
         ),
@@ -51,6 +52,7 @@ class _CartScreenState extends State<CartScreen> {
       setState(() => _couponApplied = false);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
+          duration: Duration(seconds: 3),
           backgroundColor: AppColors.primaryDark,
           content: Text('Invalid coupon code'),
         ),
@@ -63,8 +65,10 @@ class _CartScreenState extends State<CartScreen> {
     _cart.removeAt(index);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        duration: const Duration(seconds: 3),
         backgroundColor: AppColors.primaryDark,
         content: Text('${removed.name} removed from cart'),
+        persist: false,
         action: SnackBarAction(
           label: 'Undo',
           textColor: AppColors.background,
@@ -273,6 +277,7 @@ class _CartScreenState extends State<CartScreen> {
                                         context,
                                       ).showSnackBar(
                                         SnackBar(
+                                          duration: const Duration(seconds: 3),
                                           backgroundColor:
                                               AppColors.primaryDark,
                                           content: Text(

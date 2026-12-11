@@ -459,6 +459,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   addressController.text.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
+                    duration: Duration(seconds: 3),
                     content: Text(
                       'Please fill all shipping details',
                     ),
