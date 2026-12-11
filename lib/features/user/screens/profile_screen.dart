@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
+import 'package:poshak_flutter/features/user/screens/order/order_history_screen.dart';
+import 'package:poshak_flutter/features/wishlist/screens/wishlist_screen.dart';
+import 'package:poshak_flutter/features/wishlist/wishlist_binding.dart';
 
 import '../../../core/theme/app_colors.dart';
 import 'login_screen.dart';
 import 'personal_info_screen.dart';
-import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -87,9 +91,14 @@ class ProfileScreen extends StatelessWidget {
                     );
                   }),
                   const Divider(height: 1),
-                  _menuTile(Icons.shopping_bag_outlined, 'My Orders', () {}),
+                  _menuTile(Icons.shopping_bag_outlined, 'My Orders', () {
+                    Get.to(() => const OrderHistoryScreen());
+                  }),
                   const Divider(height: 1),
-                  _menuTile(Icons.favorite_border, 'Wishlist', () {}),
+                  _menuTile(Icons.favorite_border, 'Wishlist', () {
+                    Get.to(() => const WishlistScreen(),
+                        binding: WishlistBinding());
+                  }),
                   const Divider(height: 1),
                   _menuTile(Icons.logout, 'Logout', () {
                     Navigator.pushAndRemoveUntil(

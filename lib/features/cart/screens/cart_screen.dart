@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:poshak_flutter/features/user/screens/order/checkout_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../controller/cart_controller.dart';
@@ -277,7 +278,6 @@ class _CartScreenState extends State<CartScreen> {
                                         context,
                                       ).showSnackBar(
                                         SnackBar(
-                                          duration: const Duration(seconds: 3),
                                           backgroundColor:
                                               AppColors.primaryDark,
                                           content: Text(
