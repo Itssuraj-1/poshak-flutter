@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:poshak_flutter/features/cart/controller/cart_controller.dart';
 import 'package:poshak_flutter/features/products/controller/category_controller.dart';
 import 'package:poshak_flutter/features/products/controller/product_detail_controller.dart';
 import 'package:poshak_flutter/features/products/controller/promo_banner_controller.dart';
@@ -32,6 +33,11 @@ class ControllerBinding extends Bindings {
     // Wishlist controller added for your feature.
     Get.put<WishlistController>(
       WishlistController(),
+      permanent: true,
+    );
+
+    Get.put<CartController>(
+      CartController(),
       permanent: true,
     );
   }
