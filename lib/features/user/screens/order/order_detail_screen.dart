@@ -291,6 +291,7 @@ SizedBox(
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
+                            duration: const Duration(seconds: 3),
                             content: Text(
                               'Order cancelled. Reason: $reason',
                             ),
