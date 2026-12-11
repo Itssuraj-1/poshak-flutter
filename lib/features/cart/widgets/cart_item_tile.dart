@@ -5,7 +5,7 @@ import '../../../core/theme/app_colors.dart';
 class CartItem {
   final String id;
   final String name;
-  final String imageUrl;
+  final String image;
   final String color;
   final String size;
   final double price;
@@ -16,7 +16,7 @@ class CartItem {
   CartItem({
     required this.id,
     required this.name,
-    required this.imageUrl,
+    required this.image,
     required this.color,
     required this.size,
     required this.price,
@@ -26,6 +26,30 @@ class CartItem {
   });
 
   double get totalPrice => price * quantity;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'image': image,
+    'color': color,
+    'size': size,
+    'price': price,
+    'inStock': inStock,
+    'quantity': quantity,
+    'isSelected': isSelected,
+  };
+
+  factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    image: json['image'] as String,
+    color: json['color'] as String,
+    size: json['size'] as String,
+    price: (json['price'] as num).toDouble(),
+    inStock: json['inStock'] as bool? ?? true,
+    quantity: json['quantity'] as int? ?? 1,
+    isSelected: json['isSelected'] as bool? ?? true,
+  );
 }
 
 class CartItemTile extends StatelessWidget {
@@ -67,8 +91,8 @@ class CartItemTile extends StatelessWidget {
             ),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                item.imageUrl,
+              child: Image.asset(
+                item.image,
                 width: 75,
                 height: 90,
                 fit: BoxFit.cover,

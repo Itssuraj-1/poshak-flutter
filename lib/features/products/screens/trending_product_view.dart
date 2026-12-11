@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
+import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/features/products/controller/trending_cloth_controller.dart';
 import 'package:poshak_flutter/features/products/screens/product_detail.dart';
 import 'package:poshak_flutter/features/products/widget/product_button.dart';
@@ -20,7 +21,7 @@ class TrendingProductView extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => Get.to(() => const CartScreen()),
             icon: Icon(
               Icons.shopping_cart_outlined,
               fontWeight: FontWeight.bold,

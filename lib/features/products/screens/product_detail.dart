@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:poshak_flutter/features/cart/controller/cart_controller.dart';
+import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
+import 'package:poshak_flutter/features/cart/widgets/cart_item_tile.dart';
 import 'package:poshak_flutter/features/products/model/trending_cloth_model.dart';
 import 'package:poshak_flutter/features/products/controller/product_detail_controller.dart';
 
@@ -18,6 +21,8 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
       const Color(0xFFE98575),
       Colors.black,
     ];
+    // Same order as `colors` above; shown in the cart.
+    const colorNames = ['Beige', 'Peach', 'Coral', 'Black'];
 
     return Scaffold(
       backgroundColor: const Color(0xFFFFFBF7),
@@ -309,7 +314,38 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () async {
+                        final size =
+                            controller.sizes[controller.selectedSize.value];
+                        final color =
+                            colorNames[controller.selectedColor.value];
+                        await Get.find<CartController>().addToCart(
+                          CartItem(
+                            id: '${cloth.clothName}|$size|$color',
+                            name: cloth.clothName,
+                            image: cloth.clothImage,
+                            color: color,
+                            size: size,
+                            price: cloth.rate,
+                            quantity: controller.quantity.value,
+                          ),
+                        );
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              backgroundColor: primaryColor,
+                              content: Text('${cloth.clothName} added to cart'),
+                              action: SnackBarAction(
+                                label: 'View Cart',
+                                textColor: Colors.white,
+                                onPressed: () =>
+                                    Get.to(() => const CartScreen()),
+                              ),
+                            ),
+                          );
+                      },
                       icon: const Icon(Icons.shopping_bag_outlined),
                       label: const Text('Add to Cart'),
                       style: ElevatedButton.styleFrom(
