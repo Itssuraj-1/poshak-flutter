@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
+import 'package:poshak_flutter/features/notification/widgets/notification_bell.dart';
 import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 import 'package:poshak_flutter/features/products/widget/promo_banner.dart';
 import 'package:poshak_flutter/features/products/widget/shop_by_category.dart';
@@ -23,7 +24,7 @@ class ProductView extends StatelessWidget {
             ),
             SizedBox(width: 10),
             Text(
-              "Posahk",
+              "Poshak",
               style: TextStyle(
                 fontSize: 25,
                 color: AppColors.primaryDark,
@@ -41,6 +42,7 @@ class ProductView extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          const NotificationBell(),
           IconButton(
             onPressed: () => Get.to(() => const CartScreen()),
             icon: Icon(
