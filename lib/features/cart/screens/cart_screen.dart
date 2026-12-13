@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:poshak_flutter/features/notification/widgets/notification_bell.dart';
 import 'package:poshak_flutter/features/user/screens/order/checkout_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -100,6 +101,7 @@ class _CartScreenState extends State<CartScreen> {
           ),
         ),
         centerTitle: true,
+        actions: const [NotificationBell()],
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textDark,
         elevation: 0,
