@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
-class PromoBannerController extends GetxController{
+class PromoBannerController extends GetxController {
   final PageController pageController = PageController();
 
   final RxInt pageIndex = 0.obs;
@@ -12,12 +12,12 @@ class PromoBannerController extends GetxController{
     'asset/image/banner_03.png',
   ];
 
-  void onIndexChange(int index){
-    pageIndex.value = index; 
+  void onIndexChange(int index) {
+    pageIndex.value = index;
   }
 
   @override
-  void onClose(){
+  void onClose() {
     pageController.dispose();
     super.onClose();
   }

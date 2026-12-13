@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
 import 'order_widgets.dart';
 
 class PaymentMethodCard extends StatelessWidget {
@@ -41,10 +41,7 @@ class PaymentMethodCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(
-            number: 2,
-            title: 'Payment Method',
-          ),
+          const SectionHeading(number: 2, title: 'Payment Method'),
           const SizedBox(height: 12),
 
           ...paymentMethods.map((method) {
@@ -57,13 +54,9 @@ class PaymentMethodCard extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? orderSidebar
-                      : Colors.white,
+                  color: isSelected ? orderSidebar : Colors.white,
                   border: Border.all(
-                    color: isSelected
-                        ? orderBrown
-                        : orderBorder,
+                    color: isSelected ? orderBrown : orderBorder,
                     width: isSelected ? 1.5 : 1,
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -79,8 +72,7 @@ class PaymentMethodCard extends StatelessWidget {
 
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             name,
@@ -105,9 +97,7 @@ class PaymentMethodCard extends StatelessWidget {
                       isSelected
                           ? Icons.radio_button_checked
                           : Icons.radio_button_off,
-                      color: isSelected
-                          ? orderBrown
-                          : Colors.grey,
+                      color: isSelected ? orderBrown : Colors.grey,
                     ),
                   ],
                 ),

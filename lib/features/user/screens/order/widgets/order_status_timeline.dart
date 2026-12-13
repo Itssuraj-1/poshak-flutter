@@ -1,33 +1,17 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'order_widgets.dart';
 
 class OrderStatusTimeline extends StatelessWidget {
   final int currentStep;
 
-  const OrderStatusTimeline({
-    super.key,
-    this.currentStep = 2,
-  });
+  const OrderStatusTimeline({super.key, this.currentStep = 2});
 
   final List<Map<String, dynamic>> steps = const [
-    {
-      'title': 'Order Placed',
-      'date': '12 Sept 2026',
-    },
-    {
-      'title': 'Packed',
-      'date': '13 Sept 2026',
-    },
-    {
-      'title': 'Shipped',
-      'date': '14 Sept 2026',
-    },
-    {
-      'title': 'Delivered',
-      'date': '15 Sept 2026',
-    },
+    {'title': 'Order Placed', 'date': '12 Sept 2026'},
+    {'title': 'Packed', 'date': '13 Sept 2026'},
+    {'title': 'Shipped', 'date': '14 Sept 2026'},
+    {'title': 'Delivered', 'date': '15 Sept 2026'},
   ];
 
   @override
@@ -83,9 +67,7 @@ class OrderStatusTimeline extends StatelessWidget {
                       Expanded(
                         child: Container(
                           height: 2,
-                          color: index < currentStep
-                              ? orderBrown
-                              : orderBorder,
+                          color: index < currentStep ? orderBrown : orderBorder,
                         ),
                       ),
                   ],
@@ -112,9 +94,7 @@ class OrderStatusTimeline extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: completed
-                            ? orderDark
-                            : Colors.grey,
+                        color: completed ? orderDark : Colors.grey,
                       ),
                     ),
 
@@ -123,10 +103,7 @@ class OrderStatusTimeline extends StatelessWidget {
                     Text(
                       step['date'],
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 9,
-                        color: Colors.grey,
-                      ),
+                      style: const TextStyle(fontSize: 9, color: Colors.grey),
                     ),
                   ],
                 ),

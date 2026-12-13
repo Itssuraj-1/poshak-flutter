@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
@@ -13,9 +14,13 @@ class PersonalInfoScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.primaryDark),
-        title: const Text('Personal Information',
-            style: TextStyle(
-                fontWeight: FontWeight.bold, color: AppColors.primaryDark)),
+        title: const Text(
+          'Personal Information',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: AppColors.primaryDark,
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -33,11 +38,14 @@ class PersonalInfoScreen extends StatelessWidget {
                   const CircleAvatar(
                     radius: 44,
                     backgroundColor: AppColors.primary,
-                    child: Text('S',
-                        style: TextStyle(
-                            fontSize: 34,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold)),
+                    child: Text(
+                      'S',
+                      style: TextStyle(
+                        fontSize: 34,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                   Positioned(
                     bottom: 0,
@@ -49,8 +57,11 @@ class PersonalInfoScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
-                      child: const Icon(Icons.camera_alt,
-                          size: 16, color: Colors.white),
+                      child: const Icon(
+                        Icons.camera_alt,
+                        size: 16,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ],

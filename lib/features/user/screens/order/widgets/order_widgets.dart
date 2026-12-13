@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ================= COLORS =================
 
@@ -9,18 +8,13 @@ const Color orderCream = Color(0xFFF7F3EA);
 const Color orderSidebar = Color(0xFFE9DFD1);
 const Color orderBorder = Color(0xFFE5DED3);
 
-
 // ================= ORDER SHELL =================
 
 class OrderShell extends StatelessWidget {
   final String title;
   final Widget child;
 
-  const OrderShell({
-    super.key,
-    required this.title,
-    required this.child,
-  });
+  const OrderShell({super.key, required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +30,7 @@ class OrderShell extends StatelessWidget {
                 // TOP HEADER
                 Container(
                   height: 64,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 22,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 22),
                   color: orderSidebar,
                   child: Row(
                     children: [
@@ -64,18 +56,13 @@ class OrderShell extends StatelessWidget {
                           height: 38,
                           child: TextField(
                             decoration: InputDecoration(
-                              hintText:
-                                  'Search for clothes, brands, etc...',
-                              prefixIcon: const Icon(
-                                Icons.search,
-                                size: 18,
-                              ),
+                              hintText: 'Search for clothes, brands, etc...',
+                              prefixIcon: const Icon(Icons.search, size: 18),
                               filled: true,
                               fillColor: Colors.white,
                               contentPadding: EdgeInsets.zero,
                               border: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.circular(22),
+                                borderRadius: BorderRadius.circular(22),
                                 borderSide: BorderSide.none,
                               ),
                             ),
@@ -83,18 +70,12 @@ class OrderShell extends StatelessWidget {
                         ),
 
                       const Spacer(),
-                      const Icon(
-                        Icons.notifications_none,
-                        color: orderDark,
-                      ),
+                      const Icon(Icons.notifications_none, color: orderDark),
                       const SizedBox(width: 16),
                       const CircleAvatar(
                         radius: 16,
                         backgroundColor: orderBrown,
-                        child: Text(
-                          'S',
-                          style: TextStyle(color: Colors.white),
-                        ),
+                        child: Text('S', style: TextStyle(color: Colors.white)),
                       ),
                     ],
                   ),
@@ -135,16 +116,11 @@ class OrderShell extends StatelessWidget {
                       Expanded(
                         child: Center(
                           child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: 850,
-                            ),
+                            constraints: const BoxConstraints(maxWidth: 850),
                             child: Padding(
-                              padding: EdgeInsets.all(
-                                wide ? 24 : 14,
-                              ),
+                              padding: EdgeInsets.all(wide ? 24 : 14),
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   OrderHeader(title: title),
                                   Expanded(child: child),
@@ -166,7 +142,6 @@ class OrderShell extends StatelessWidget {
   }
 }
 
-
 // ================= NAVIGATION ITEM =================
 
 class _NavItem extends StatelessWidget {
@@ -184,21 +159,14 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 11,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
       decoration: BoxDecoration(
         color: selected ? orderBrown : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            size: 19,
-            color: selected ? Colors.white : orderDark,
-          ),
+          Icon(icon, size: 19, color: selected ? Colors.white : orderDark),
           const SizedBox(width: 12),
           Text(
             label,
@@ -213,16 +181,12 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-
 // ================= SCREEN HEADER =================
 
 class OrderHeader extends StatelessWidget {
   final String title;
 
-  const OrderHeader({
-    super.key,
-    required this.title,
-  });
+  const OrderHeader({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -230,10 +194,7 @@ class OrderHeader extends StatelessWidget {
       children: [
         IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: const Icon(
-            Icons.arrow_back,
-            color: orderDark,
-          ),
+          icon: const Icon(Icons.arrow_back, color: orderDark),
         ),
         Text(
           title,
@@ -247,7 +208,6 @@ class OrderHeader extends StatelessWidget {
     );
   }
 }
-
 
 // ================= ORDER PANEL =================
 
@@ -275,18 +235,13 @@ class OrderPanel extends StatelessWidget {
   }
 }
 
-
 // ================= SECTION HEADING =================
 
 class SectionHeading extends StatelessWidget {
   final int number;
   final String title;
 
-  const SectionHeading({
-    super.key,
-    required this.number,
-    required this.title,
-  });
+  const SectionHeading({super.key, required this.number, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -307,16 +262,12 @@ class SectionHeading extends StatelessWidget {
         const SizedBox(width: 10),
         Text(
           title,
-          style: const TextStyle(
-            fontWeight: FontWeight.w700,
-            color: orderDark,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w700, color: orderDark),
         ),
       ],
     );
   }
 }
-
 
 // ================= ORDER BUTTON =================
 
@@ -324,11 +275,7 @@ class OrderButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
 
-  const OrderButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-  });
+  const OrderButton({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -340,20 +287,13 @@ class OrderButton extends StatelessWidget {
           backgroundColor: orderBrown,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: onPressed,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              label,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(width: 10),
             const Icon(Icons.arrow_forward, size: 18),
           ],
@@ -363,7 +303,6 @@ class OrderButton extends StatelessWidget {
   }
 }
 
-
 // ================= INPUT DECORATION =================
 
 InputDecoration orderInput(String hint) {
@@ -372,10 +311,7 @@ InputDecoration orderInput(String hint) {
     isDense: true,
     filled: true,
     fillColor: const Color(0xFFFCFAF6),
-    contentPadding: const EdgeInsets.symmetric(
-      horizontal: 12,
-      vertical: 13,
-    ),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(7),
       borderSide: const BorderSide(color: orderBorder),
@@ -390,7 +326,6 @@ InputDecoration orderInput(String hint) {
     ),
   );
 }
-
 
 // ================= PRICE LINE =================
 
@@ -416,9 +351,7 @@ class PriceLine extends StatelessWidget {
             label,
             style: TextStyle(
               color: orderDark,
-              fontWeight: bold
-                  ? FontWeight.w800
-                  : FontWeight.normal,
+              fontWeight: bold ? FontWeight.w800 : FontWeight.normal,
             ),
           ),
           const Spacer(),
@@ -426,9 +359,7 @@ class PriceLine extends StatelessWidget {
             amount,
             style: TextStyle(
               color: orderDark,
-              fontWeight: bold
-                  ? FontWeight.w800
-                  : FontWeight.w500,
+              fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
             ),
           ),
         ],

@@ -9,15 +9,9 @@ import 'package:poshak_flutter/features/wishlist/controller/wishlist_controller.
 class ControllerBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<PromoBannerController>(
-      PromoBannerController(),
-      permanent: true,
-    );
+    Get.put<PromoBannerController>(PromoBannerController(), permanent: true);
 
-    Get.put<CategoryController>(
-      CategoryController(),
-      permanent: true,
-    );
+    Get.put<CategoryController>(CategoryController(), permanent: true);
 
     Get.put<TrendingClothController>(
       TrendingClothController(),
@@ -31,14 +25,8 @@ class ControllerBinding extends Bindings {
     );
 
     // Wishlist controller added for your feature.
-    Get.put<WishlistController>(
-      WishlistController(),
-      permanent: true,
-    );
+    Get.put<WishlistController>(WishlistController(), permanent: true);
 
-    Get.put<CartController>(
-      CartController(),
-      permanent: true,
-    );
+    Get.put<CartController>(CartController(), permanent: true);
   }
 }

@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
 import 'order_widgets.dart';
 
 class OrderSummaryCard extends StatelessWidget {
@@ -26,30 +26,18 @@ class OrderSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(
-            number: 1,
-            title: 'Order Summary',
-          ),
+          const SectionHeading(number: 1, title: 'Order Summary'),
           const SizedBox(height: 16),
 
-          PriceLine(
-            label: 'Subtotal',
-            amount: formatPrice(subtotal),
-          ),
+          PriceLine(label: 'Subtotal', amount: formatPrice(subtotal)),
 
           const SizedBox(height: 12),
 
-          PriceLine(
-            label: 'Shipping Fee',
-            amount: formatPrice(shippingFee),
-          ),
+          PriceLine(label: 'Shipping Fee', amount: formatPrice(shippingFee)),
 
           const SizedBox(height: 12),
 
-          PriceLine(
-            label: 'Discount',
-            amount: '- ${formatPrice(discount)}',
-          ),
+          PriceLine(label: 'Discount', amount: '- ${formatPrice(discount)}'),
 
           const Divider(height: 28),
 

@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
 import 'order_widgets.dart';
 
 class ShippingAddressForm extends StatefulWidget {
@@ -29,12 +29,10 @@ class ShippingAddressForm extends StatefulWidget {
   });
 
   @override
-  State<ShippingAddressForm> createState() =>
-      _ShippingAddressFormState();
+  State<ShippingAddressForm> createState() => _ShippingAddressFormState();
 }
 
-class _ShippingAddressFormState
-    extends State<ShippingAddressForm> {
+class _ShippingAddressFormState extends State<ShippingAddressForm> {
   final List<String> provinces = [
     'Koshi Province',
     'Madhesh Province',
@@ -46,20 +44,8 @@ class _ShippingAddressFormState
   ];
 
   final Map<String, List<String>> districts = {
-    'Koshi Province': [
-      'Morang',
-      'Jhapa',
-      'Sunsari',
-      'Ilam',
-      'Dhankuta',
-    ],
-    'Madhesh Province': [
-      'Dhanusha',
-      'Parsa',
-      'Bara',
-      'Rautahat',
-      'Sarlahi',
-    ],
+    'Koshi Province': ['Morang', 'Jhapa', 'Sunsari', 'Ilam', 'Dhankuta'],
+    'Madhesh Province': ['Dhanusha', 'Parsa', 'Bara', 'Rautahat', 'Sarlahi'],
     'Bagmati Province': [
       'Kathmandu',
       'Lalitpur',
@@ -67,27 +53,9 @@ class _ShippingAddressFormState
       'Chitwan',
       'Makwanpur',
     ],
-    'Gandaki Province': [
-      'Kaski',
-      'Gorkha',
-      'Lamjung',
-      'Syangja',
-      'Tanahun',
-    ],
-    'Lumbini Province': [
-      'Rupandehi',
-      'Banke',
-      'Dang',
-      'Palpa',
-      'Kapilvastu',
-    ],
-    'Karnali Province': [
-      'Surkhet',
-      'Dailekh',
-      'Jumla',
-      'Kalikot',
-      'Mugu',
-    ],
+    'Gandaki Province': ['Kaski', 'Gorkha', 'Lamjung', 'Syangja', 'Tanahun'],
+    'Lumbini Province': ['Rupandehi', 'Banke', 'Dang', 'Palpa', 'Kapilvastu'],
+    'Karnali Province': ['Surkhet', 'Dailekh', 'Jumla', 'Kalikot', 'Mugu'],
     'Sudurpashchim Province': [
       'Kailali',
       'Kanchanpur',
@@ -116,10 +84,7 @@ class _ShippingAddressFormState
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            color: orderDark,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, color: orderDark),
         ),
         const SizedBox(height: 8),
         TextFormField(
@@ -161,14 +126,11 @@ class _ShippingAddressFormState
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            color: orderDark,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, color: orderDark),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
-          value: value,
+          initialValue: value,
           isExpanded: true,
           decoration: InputDecoration(
             filled: true,
@@ -184,10 +146,7 @@ class _ShippingAddressFormState
           ),
           hint: Text(hint),
           items: items.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
           onChanged: onChanged,
         ),
@@ -203,10 +162,7 @@ class _ShippingAddressFormState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(
-            number:1,
-            title: 'Shipping Address',
-          ),
+          const SectionHeading(number: 1, title: 'Shipping Address'),
           const SizedBox(height: 20),
 
           buildTextField(

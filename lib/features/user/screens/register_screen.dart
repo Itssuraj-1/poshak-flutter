@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
@@ -31,15 +32,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Create Your Account',
-                      style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryDark)),
+                  const Text(
+                    'Create Your Account',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryDark,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  const Text('Join Poshak and start shopping your favourites',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppColors.textGrey)),
+                  const Text(
+                    'Join Poshak and start shopping your favourites',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.textGrey),
+                  ),
                   const SizedBox(height: 24),
                   const CustomTextField(
                     label: 'Full Name',
@@ -80,12 +86,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             text: 'I agree to the ',
                             children: [
                               TextSpan(
-                                  text: 'Terms & Conditions',
-                                  style: TextStyle(fontWeight: FontWeight.bold)),
+                                text: 'Terms & Conditions',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                               TextSpan(text: ' and '),
                               TextSpan(
-                                  text: 'Privacy Policy',
-                                  style: TextStyle(fontWeight: FontWeight.bold)),
+                                text: 'Privacy Policy',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ],
                           ),
                           style: TextStyle(fontSize: 13),
@@ -101,8 +109,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Expanded(child: Divider()),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),
-                        child: Text('or continue with',
-                            style: TextStyle(color: AppColors.textGrey)),
+                        child: Text(
+                          'or continue with',
+                          style: TextStyle(color: AppColors.textGrey),
+                        ),
                       ),
                       Expanded(child: Divider()),
                     ],
@@ -134,10 +144,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const Text('Already have an account? '),
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Text('Login',
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primaryDark)),
+                        child: const Text(
+                          'Login',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primaryDark,
+                          ),
+                        ),
                       ),
                     ],
                   ),

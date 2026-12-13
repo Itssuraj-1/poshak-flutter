@@ -16,20 +16,26 @@ CartItem _item(String size, {int qty = 1}) => CartItem(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('same variant merges, different size adds a line, and it persists', () async {
-    SharedPreferences.setMockInitialValues({});
-    final cart = CartController();
-    await cart.loadCart();
+  test(
+    'same variant merges, different size adds a line, and it persists',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final cart = CartController();
+      await cart.loadCart();
 
-    await cart.addToCart(_item('M'));
-    await cart.addToCart(_item('M', qty: 2));
-    await cart.addToCart(_item('L'));
+      await cart.addToCart(_item('M'));
+      await cart.addToCart(_item('M', qty: 2));
+      await cart.addToCart(_item('L'));
 
-    expect(cart.cartItems.length, 2);
-    expect(cart.cartItems.first.quantity, 3);
+      expect(cart.cartItems.length, 2);
+      expect(cart.cartItems.first.quantity, 3);
 
-    final reloaded = CartController();
-    await reloaded.loadCart();
-    expect(reloaded.cartItems.map((i) => '${i.size}x${i.quantity}'), ['Mx3', 'Lx1']);
-  });
+      final reloaded = CartController();
+      await reloaded.loadCart();
+      expect(reloaded.cartItems.map((i) => '${i.size}x${i.quantity}'), [
+        'Mx3',
+        'Lx1',
+      ]);
+    },
+  );
 }

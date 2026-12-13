@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 import 'package:poshak_flutter/features/user/screens/order/order_history_screen.dart';
@@ -96,8 +96,10 @@ class ProfileScreen extends StatelessWidget {
                   }),
                   const Divider(height: 1),
                   _menuTile(Icons.favorite_border, 'Wishlist', () {
-                    Get.to(() => const WishlistScreen(),
-                        binding: WishlistBinding());
+                    Get.to(
+                      () => const WishlistScreen(),
+                      binding: WishlistBinding(),
+                    );
                   }),
                   const Divider(height: 1),
                   _menuTile(Icons.logout, 'Logout', () {
