@@ -4,6 +4,7 @@ import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 import 'package:poshak_flutter/features/user/screens/order/order_history_screen.dart';
 import 'package:poshak_flutter/features/wishlist/screens/wishlist_screen.dart';
 import 'package:poshak_flutter/features/wishlist/wishlist_binding.dart';
+import 'package:poshak_flutter/features/notification/screens/notification_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 import 'login_screen.dart';
@@ -25,6 +26,15 @@ class ProfileScreen extends StatelessWidget {
             color: AppColors.primaryDark,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.notifications_none,
+              color: AppColors.primaryDark,
+            ),
+            onPressed: () => Get.to(() => const NotificationScreen()),
+          ),
+        ],
       ),
       bottomNavigationBar: const BottomNavigation(currentIndex: 3),
       body: SingleChildScrollView(
