@@ -98,7 +98,7 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
 
                           // Price
                           Text(
-                            'Rs. ${cloth.rate}',
+                            'Rs. ${cloth.rate.toStringAsFixed(0)}',
                             style: const TextStyle(
                               fontSize: 19,
                               fontWeight: FontWeight.bold,
