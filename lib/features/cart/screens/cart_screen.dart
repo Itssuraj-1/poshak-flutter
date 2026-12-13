@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:poshak_flutter/features/user/screens/order/checkout_screen.dart';
 
@@ -272,19 +272,9 @@ class _CartScreenState extends State<CartScreen> {
                               onPressed: _subtotal == 0
                                   ? null
                                   : () {
-                                      final selectedItems = _selectedItems;
-                                      // TODO: Navigate to 5.5 CheckoutScreen with selectedItems & _total
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          backgroundColor:
-                                              AppColors.primaryDark,
-                                          content: Text(
-                                            'Proceeding to checkout (${selectedItems.length} items)',
-                                          ),
-                                        ),
-                                      );
+                                      // TODO: pass selectedItems & _total once
+                                      // CheckoutScreen accepts them
+                                      Get.to(() => const CheckoutScreen());
                                     },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primary,

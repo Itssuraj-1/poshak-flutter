@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
 
 class ProductButton extends StatelessWidget {

@@ -1,24 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'widgets/order_widgets.dart';
 
 class PaymentScreen extends StatefulWidget {
   final int totalAmount;
-  const PaymentScreen({super.key, required this.totalAmount,});
+  const PaymentScreen({super.key, required this.totalAmount});
 
   @override
-  State<PaymentScreen> createState() =>
-      _PaymentScreenState();
+  State<PaymentScreen> createState() => _PaymentScreenState();
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-
   // SELECTED PAYMENT METHOD
 
   String selectedPayment = 'eSewa';
-
-
-
 
   // PAYMENT METHODS
 
@@ -45,13 +40,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
     },
   ];
 
-
   // PAYMENT METHOD CARD
 
   Widget paymentMethodCard(Map<String, dynamic> method) {
-
-    final bool isSelected =
-        selectedPayment == method['name'];
+    final bool isSelected = selectedPayment == method['name'];
 
     return GestureDetector(
       onTap: () {
@@ -63,18 +55,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
 
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 15,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
 
         decoration: BoxDecoration(
           color: const Color(0xFFFAF8F3),
           borderRadius: BorderRadius.circular(9),
           border: Border.all(
-            color: isSelected
-                ? orderBrown
-                : orderBorder,
+            color: isSelected ? orderBrown : orderBorder,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -85,18 +72,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
               isSelected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: isSelected
-                  ? orderBrown
-                  : Colors.grey,
+              color: isSelected ? orderBrown : Colors.grey,
             ),
 
             const SizedBox(width: 15),
 
-            Icon(
-              method['icon'],
-              color: method['color'],
-              size: 27,
-            ),
+            Icon(method['icon'], color: method['color'], size: 27),
 
             const SizedBox(width: 15),
 
@@ -116,11 +97,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-
   // CONFIRM PAYMENT
 
   void confirmPayment() {
-
     showDialog(
       context: context,
 
@@ -134,20 +113,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
           title: const Text(
             'Payment Confirmed',
-            style: TextStyle(
-              color: orderDark,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: orderDark, fontWeight: FontWeight.bold),
           ),
 
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 55,
-              ),
+              const Icon(Icons.check_circle, color: Colors.green, size: 55),
 
               const SizedBox(height: 15),
 
@@ -160,9 +132,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
               Text(
                 'Payment Method: $selectedPayment',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
 
               Text(
@@ -181,19 +151,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 Navigator.pop(context);
               },
 
-              child: const Text(
-                'OK',
-                style: TextStyle(
-                  color: orderBrown,
-                ),
-              ),
+              child: const Text('OK', style: TextStyle(color: orderBrown)),
             ),
           ],
         );
       },
     );
   }
-
 
   // PAYMENT DETAILS SECTION
 
@@ -204,19 +168,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
         children: [
           const Row(
             children: [
-              Icon(
-                Icons.account_balance_wallet_outlined,
-                color: orderDark,
-              ),
+              Icon(Icons.account_balance_wallet_outlined, color: orderDark),
 
               SizedBox(width: 12),
 
               Text(
                 'Payment Details',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: orderDark,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold, color: orderDark),
               ),
             ],
           ),
@@ -249,21 +207,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
           const SizedBox(height: 30),
 
-          OrderButton(
-            label: 'Confirm Payment',
-            onPressed: confirmPayment,
-          ),
+          OrderButton(label: 'Confirm Payment', onPressed: confirmPayment),
         ],
       ),
     );
   }
 
-
   // MAIN BUILD
 
   @override
   Widget build(BuildContext context) {
-
     return OrderShell(
       title: 'Payment',
 
@@ -272,22 +225,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
 
           children: [
-
             // PAYMENT METHODS
 
             OrderPanel(
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
-
                   const Row(
                     children: [
-                      Icon(
-                        Icons.credit_card_outlined,
-                        color: orderDark,
-                      ),
+                      Icon(Icons.credit_card_outlined, color: orderDark),
 
                       SizedBox(width: 12),
 
@@ -303,9 +250,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                   const SizedBox(height: 20),
 
-                  ...paymentMethods.map(
-                    (method) => paymentMethodCard(method),
-                  ),
+                  ...paymentMethods.map((method) => paymentMethodCard(method)),
                 ],
               ),
             ),
@@ -313,7 +258,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
             const SizedBox(height: 15),
 
             // PAYMENT DETAILS
-
             paymentDetailsSection(),
 
             const SizedBox(height: 20),

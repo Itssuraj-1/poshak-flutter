@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'widgets/order_widgets.dart';
 import 'widgets/order_status_timeline.dart';
@@ -26,18 +25,12 @@ class OrderTrackingScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 1,
-                    title: 'Track Your Order',
-                  ),
+                  const SectionHeading(number: 1, title: 'Track Your Order'),
                   const SizedBox(height: 18),
 
                   const Text(
                     'Order ID',
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: Colors.grey, fontSize: 13),
                   ),
 
                   const SizedBox(height: 5),
@@ -64,8 +57,7 @@ class OrderTrackingScreen extends StatelessWidget {
 
                       Expanded(
                         child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
                               'Estimated Delivery',
@@ -99,10 +91,7 @@ class OrderTrackingScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 2,
-                    title: 'Current Status',
-                  ),
+                  const SectionHeading(number: 2, title: 'Current Status'),
                   const SizedBox(height: 15),
 
                   Container(
@@ -122,8 +111,7 @@ class OrderTrackingScreen extends StatelessWidget {
                         SizedBox(width: 12),
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 'Shipped',
@@ -158,15 +146,10 @@ class OrderTrackingScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 3,
-                    title: 'Tracking History',
-                  ),
+                  const SectionHeading(number: 3, title: 'Tracking History'),
                   const SizedBox(height: 20),
 
-                  OrderStatusTimeline(
-                    currentStep: currentStep,
-                  ),
+                  OrderStatusTimeline(currentStep: currentStep),
                 ],
               ),
             ),
@@ -183,47 +166,41 @@ class OrderTrackingScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 4,
-                    title: 'Need Help?',
-                  ),
+                  const SectionHeading(number: 4, title: 'Need Help?'),
                   const SizedBox(height: 10),
 
                   const Text(
                     'If you have any questions about your delivery, '
                     'please contact our customer support team.',
-                    style: TextStyle(
-                      color: orderDark,
-                      height: 1.5,
-                    ),
+                    style: TextStyle(color: orderDark, height: 1.5),
                   ),
 
                   const SizedBox(height: 15),
 
                   OrderButton(
-  label: 'Contact Support',
-  onPressed: () {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Customer Support'),
-          content: const Text(
-            'For help with your order, please contact our support team.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Close'),
-            ),
-          ],
-        );
-      },
-    );
-  },
-),
+                    label: 'Contact Support',
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: const Text('Customer Support'),
+                            content: const Text(
+                              'For help with your order, please contact our support team.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text('Close'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ],
               ),
             ),

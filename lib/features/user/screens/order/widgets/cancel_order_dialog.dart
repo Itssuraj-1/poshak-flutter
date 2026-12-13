@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
 import 'order_widgets.dart';
 
 Future<void> showCancelOrderDialog(
@@ -28,10 +28,7 @@ Future<void> showCancelOrderDialog(
             ),
             title: const Text(
               'Cancel Order?',
-              style: TextStyle(
-                color: orderDark,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(color: orderDark, fontWeight: FontWeight.bold),
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -43,7 +40,7 @@ Future<void> showCancelOrderDialog(
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: selectedReason,
+                  initialValue: selectedReason,
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: 'Cancellation Reason',

@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'order_widgets.dart';
 
@@ -25,11 +24,7 @@ class DeliveryAddressCard extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(
-                Icons.location_on_outlined,
-                color: orderBrown,
-                size: 22,
-              ),
+              Icon(Icons.location_on_outlined, color: orderBrown, size: 22),
               SizedBox(width: 10),
               Text(
                 'Delivery Address',
@@ -58,11 +53,7 @@ class DeliveryAddressCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.home_outlined,
-                color: orderBrown,
-                size: 19,
-              ),
+              const Icon(Icons.home_outlined, color: orderBrown, size: 19),
 
               const SizedBox(width: 10),
 
@@ -83,20 +74,13 @@ class DeliveryAddressCard extends StatelessWidget {
 
           Row(
             children: [
-              const Icon(
-                Icons.phone_outlined,
-                color: orderBrown,
-                size: 19,
-              ),
+              const Icon(Icons.phone_outlined, color: orderBrown, size: 19),
 
               const SizedBox(width: 10),
 
               Text(
                 phone,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: orderDark,
-                ),
+                style: const TextStyle(fontSize: 12, color: orderDark),
               ),
             ],
           ),

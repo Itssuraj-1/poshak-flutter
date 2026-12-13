@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'widgets/order_widgets.dart';
 import 'order_detail_screen.dart';
@@ -8,8 +7,7 @@ class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
 
   @override
-  State<OrderHistoryScreen> createState() =>
-      _OrderHistoryScreenState();
+  State<OrderHistoryScreen> createState() => _OrderHistoryScreenState();
 }
 
 class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
@@ -59,9 +57,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
       return orders;
     }
 
-    return orders
-        .where((order) => order['status'] == selectedFilter)
-        .toList();
+    return orders.where((order) => order['status'] == selectedFilter).toList();
   }
 
   Color getStatusColor(String status) {
@@ -88,10 +84,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeading(
-              number: 1,
-              title: 'My Orders',
-            ),
+            const SectionHeading(number: 1, title: 'My Orders'),
             const SizedBox(height: 18),
 
             // Filter Buttons
@@ -109,9 +102,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                       selectedColor: orderBrown,
                       backgroundColor: orderSidebar,
                       labelStyle: TextStyle(
-                        color: isSelected
-                            ? Colors.white
-                            : orderDark,
+                        color: isSelected ? Colors.white : orderDark,
                         fontWeight: FontWeight.w600,
                       ),
                       onSelected: (_) {
@@ -135,10 +126,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                     padding: EdgeInsets.all(25),
                     child: Text(
                       'No orders found.',
-                      style: TextStyle(
-                        color: orderDark,
-                        fontSize: 16,
-                      ),
+                      style: TextStyle(color: orderDark, fontSize: 16),
                     ),
                   ),
                 ),
@@ -155,8 +143,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
                               child: Text(
@@ -175,9 +162,8 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: getStatusColor(status)
-                                    .withOpacity(0.12),
-                                borderRadius:
-                                    BorderRadius.circular(20),
+                                    .withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
                                 status,
@@ -209,8 +195,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
 
                         PriceLine(
                           label: 'Total Amount',
-                          amount:
-                              'Rs. ${total.toStringAsFixed(0)}',
+                          amount: 'Rs. ${total.toStringAsFixed(0)}',
                         ),
 
                         const SizedBox(height: 18),
@@ -221,20 +206,16 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: orderBrown,
                               foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 13,
-                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 13),
                               shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                             ),
                             onPressed: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) =>
-                                      const OrderDetailScreen(),
+                                  builder: (_) => const OrderDetailScreen(),
                                 ),
                               );
                             },

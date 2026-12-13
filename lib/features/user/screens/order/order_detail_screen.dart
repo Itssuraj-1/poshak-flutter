@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'widgets/order_widgets.dart';
 import 'widgets/order_status_timeline.dart';
 import 'widgets/delivery_address_card.dart';
@@ -19,30 +20,17 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   final String orderDate = '10 December 2026';
 
   final List<Map<String, dynamic>> products = [
-    {
-      'name': 'Traditional Dress',
-      'size': 'M',
-      'quantity': 1,
-      'price': 1500.0,
-    },
-    {
-      'name': 'Casual Shirt',
-      'size': 'L',
-      'quantity': 2,
-      'price': 1200.0,
-    },
+    {'name': 'Traditional Dress', 'size': 'M', 'quantity': 1, 'price': 1500.0},
+    {'name': 'Casual Shirt', 'size': 'L', 'quantity': 2, 'price': 1200.0},
   ];
 
   double get subtotal {
-    return products.fold<double>(
-      0.0,
-      (sum, product) {
-        final price = (product['price'] as num).toDouble();
-        final quantity = (product['quantity'] as num).toDouble();
+    return products.fold<double>(0.0, (sum, product) {
+      final price = (product['price'] as num).toDouble();
+      final quantity = (product['quantity'] as num).toDouble();
 
-        return sum + (price * quantity);
-      },
-    );
+      return sum + (price * quantity);
+    });
   }
 
   final double shippingFee = 100.0;
@@ -61,22 +49,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 1,
-                    title: 'Order Information',
-                  ),
+                  const SectionHeading(number: 1, title: 'Order Information'),
                   const SizedBox(height: 16),
 
-                  PriceLine(
-                    label: 'Order ID',
-                    amount: orderId,
-                  ),
+                  PriceLine(label: 'Order ID', amount: orderId),
                   const SizedBox(height: 10),
 
-                  PriceLine(
-                    label: 'Order Date',
-                    amount: orderDate,
-                  ),
+                  PriceLine(label: 'Order Date', amount: orderDate),
                   const SizedBox(height: 10),
 
                   Row(
@@ -89,9 +68,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       Text(
                         isCancelled ? 'Cancelled' : 'Shipped',
                         style: TextStyle(
-                          color: isCancelled
-                              ? Colors.red
-                              : Colors.green,
+                          color: isCancelled ? Colors.red : Colors.green,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -108,10 +85,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 2,
-                    title: 'Ordered Products',
-                  ),
+                  const SectionHeading(number: 2, title: 'Ordered Products'),
                   const SizedBox(height: 16),
 
                   ...products.map((product) {
@@ -139,8 +113,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
 
                           Expanded(
                             child: Column(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   product['name'] as String,
@@ -184,37 +157,34 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionHeading(
-                      number: 3,
-                      title: 'Order Tracking',
-                    ),
+                    const SectionHeading(number: 3, title: 'Order Tracking'),
                     const SizedBox(height: 16),
                     const OrderStatusTimeline(currentStep: 2),
 
-const SizedBox(height: 15),
+                    const SizedBox(height: 15),
 
-SizedBox(
-  width: double.infinity,
-  child: ElevatedButton(
-    style: ElevatedButton.styleFrom(
-      backgroundColor: orderBrown,
-      foregroundColor: Colors.white,
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
-    ),
-    onPressed: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OrderTrackingScreen(),
-        ),
-      );
-    },
-    child: const Text('Track My Order'),
-  ),
-),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: orderBrown,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const OrderTrackingScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text('Track My Order'),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -231,10 +201,7 @@ SizedBox(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeading(
-                    number: 4,
-                    title: 'Payment Summary',
-                  ),
+                  const SectionHeading(number: 4, title: 'Payment Summary'),
                   const SizedBox(height: 16),
 
                   PriceLine(
@@ -292,9 +259,7 @@ SizedBox(
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             duration: const Duration(seconds: 3),
-                            content: Text(
-                              'Order cancelled. Reason: $reason',
-                            ),
+                            content: Text('Order cancelled. Reason: $reason'),
                           ),
                         );
                       },
@@ -302,9 +267,7 @@ SizedBox(
                   },
                   child: const Text(
                     'Cancel Order',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
