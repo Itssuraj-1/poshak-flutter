@@ -5,7 +5,6 @@ import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/features/cart/widgets/cart_item_tile.dart';
 import 'package:poshak_flutter/features/products/model/trending_cloth_model.dart';
 import 'package:poshak_flutter/features/products/controller/product_detail_controller.dart';
-import '../../user/screens/order/checkout_screen.dart';
 
 class ProductDetailScreen extends GetView<ProductDetailController> {
   final TrendingClothModel cloth;
@@ -366,14 +365,7 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
 
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder:(context)=> const CheckoutScreen(),
-                          ),
-                        );
-                      },
+                      onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFF1E5D8),
                         foregroundColor: primaryColor,
