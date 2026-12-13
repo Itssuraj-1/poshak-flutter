@@ -149,7 +149,7 @@ class TrendingProductView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Rs ${cloth.rate}",
+                                "Rs ${cloth.rate.toStringAsFixed(0)}",
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,

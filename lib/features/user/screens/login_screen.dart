@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
 import 'package:poshak_flutter/core/widgets/custom_button.dart';
+import 'package:poshak_flutter/features/admin/screens/admin_login_screen.dart';
 import 'package:poshak_flutter/features/products/screens/product_view.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -63,33 +64,38 @@ class _LoginScreenState extends State<LoginScreen> {
                     isPassword: true,
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: _remember,
-                            activeColor: AppColors.primary,
-                            onChanged: (v) => setState(() => _remember = v!),
-                          ),
-                          const Text('Remember me'),
-                        ],
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: const Text(
-                          'Forgot Password?',
-                          style: TextStyle(color: AppColors.primaryDark),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Checkbox(
+                              value: _remember,
+                              activeColor: AppColors.primary,
+                              onChanged: (v) => setState(() => _remember = v!),
+                            ),
+                            const Text('Remember me'),
+                          ],
                         ),
-                      ),
-                    ],
+                        TextButton(
+                          onPressed: () {},
+                          child: const Text(
+                            'Forgot Password?',
+                            style: TextStyle(color: AppColors.primaryDark),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 8),
                   CustomButton(
                     text: 'Login',
                     onPressed: () {
-                      Get.off(const ProductView());
+                      Get.off(() => const ProductView());
                     },
                   ),
                   const SizedBox(height: 20),
@@ -127,8 +133,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
                     children: [
                       const Text("Don't have an account? "),
                       GestureDetector(
@@ -147,6 +153,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const AdminLoginScreen(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.admin_panel_settings_outlined),
+                    label: const Text('Login as Admin'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.primaryDark,
+                    ),
                   ),
                 ],
               ),
