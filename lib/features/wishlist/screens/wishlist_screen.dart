@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 
 import '../controller/wishlist_controller.dart';
 
@@ -12,6 +13,7 @@ class WishlistScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('My Wishlist'), centerTitle: true),
+      bottomNavigationBar: const BottomNavigation(currentIndex: 2),
       body: Obx(() {
         if (controller.wishlistItems.isEmpty) {
           return const Center(

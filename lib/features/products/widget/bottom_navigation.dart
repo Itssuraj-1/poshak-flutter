@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/products/screens/product_view.dart';
+import 'package:poshak_flutter/features/products/screens/trending_product_view.dart';
 import 'package:poshak_flutter/features/user/screens/profile_screen.dart';
 import 'package:poshak_flutter/features/wishlist/screens/wishlist_screen.dart';
 
@@ -18,6 +19,8 @@ class BottomNavigation extends StatelessWidget {
         () => const ProductView(),
         transition: Transition.noTransition,
       );
+    } else if (index == 1) {
+      Get.to(() => const TrendingProductView(), transition: Transition.noTransition); 
     } else if (index == 2) {
       Get.to(() => const WishlistScreen(), transition: Transition.noTransition);
     } else if (index == 3) {

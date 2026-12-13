@@ -3,6 +3,7 @@ import 'package:poshak_flutter/core/theme/app_colors.dart';
 import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/features/products/controller/trending_cloth_controller.dart';
 import 'package:poshak_flutter/features/products/screens/product_detail.dart';
+import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 import 'package:poshak_flutter/features/products/widget/product_button.dart';
 import 'package:get/get.dart';
 
@@ -13,6 +14,7 @@ class TrendingProductView extends StatelessWidget {
   Widget build(BuildContext context) {
     final clothController = Get.find<TrendingClothController>();
     return Scaffold(
+      bottomNavigationBar: const BottomNavigation(currentIndex: 1),
       appBar: AppBar(
         centerTitle: true,
         title: Text(
