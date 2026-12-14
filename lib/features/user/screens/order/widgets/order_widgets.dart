@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:poshak_flutter/features/notification/widgets/notification_bell.dart';
 
 // ================= COLORS =================
 
@@ -70,7 +71,7 @@ class OrderShell extends StatelessWidget {
                         ),
 
                       const Spacer(),
-                      const Icon(Icons.notifications_none, color: orderDark),
+                      const NotificationBell(),
                       const SizedBox(width: 16),
                       const CircleAvatar(
                         radius: 16,

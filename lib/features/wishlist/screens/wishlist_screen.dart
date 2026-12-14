@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:poshak_flutter/features/products/widget/bottom_navigation.dart';
 
 import '../controller/wishlist_controller.dart';
+import 'package:poshak_flutter/features/notification/widgets/notification_bell.dart';
 
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
@@ -12,7 +13,7 @@ class WishlistScreen extends StatelessWidget {
     final WishlistController controller = Get.find<WishlistController>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Wishlist'), centerTitle: true),
+      appBar: AppBar(title: const Text('My Wishlist'), centerTitle: true,actions: const [NotificationBell()],),
       bottomNavigationBar: const BottomNavigation(currentIndex: 2),
       body: Obx(() {
         if (controller.wishlistItems.isEmpty) {
