@@ -34,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Stock'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('coming soon'), findsOneWidget);
+    expect(find.text('Stock Management'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

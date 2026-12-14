@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/admin_store.dart';
 import '../models/admin_models.dart';
 import '../theme/admin_colors.dart';
+import '../widgets/admin_widgets.dart';
+import '../widgets/order_tile.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/status_chip.dart';
 
@@ -31,10 +33,8 @@ class AdminDashboardScreen extends StatelessWidget {
               const Text('Overview of your store performance.',
                   style: TextStyle(color: Colors.black54)),
               const SizedBox(height: 24),
-              Wrap(
-                spacing: 16,
-                runSpacing: 16,
-                children: [
+              StatGrid(
+                cards: [
                   StatCard(
                       icon: Icons.shopping_bag_outlined,
                       label: 'Total Orders',
@@ -55,31 +55,17 @@ class AdminDashboardScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 24),
-              _Section(
+              AdminSection(
                 title: 'Recent Orders',
                 child: Column(
                   children: [
                     for (final o in store.recentOrders)
-                      ListTile(
-                        title: Text(o.id,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text(
-                            '${o.customerName} • ${o.itemCount} item(s)'),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(formatNpr(o.total)),
-                            const SizedBox(width: 12),
-                            StatusChip.order(o.status),
-                          ],
-                        ),
-                      ),
+                      OrderTile(order: o),
                   ],
                 ),
               ),
               const SizedBox(height: 16),
-              _Section(
+              AdminSection(
                 title: 'Low Stock Alerts',
                 child: lowStock.isEmpty
                     ? const Padding(
@@ -106,30 +92,3 @@ class AdminDashboardScreen extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
-  final String title;
-  final Widget child;
-  const _Section({required this.title, required this.child});
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AdminColors.border),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text(title,
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold)),
-            ),
-            child,
-          ],
-        ),
-      );
-}

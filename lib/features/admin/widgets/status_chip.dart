@@ -17,6 +17,18 @@ class StatusChip extends StatelessWidget {
         OrderStatus.cancelled => Colors.red.shade800,
       };
 
+  StatusChip.payment(PaymentStatus status, {super.key})
+    : text = status.label,
+      color = switch (status) {
+        PaymentStatus.pending => Colors.orange.shade900,
+        PaymentStatus.paid => Colors.green.shade800,
+        PaymentStatus.refunded => Colors.blueGrey.shade700,
+      };
+
+  StatusChip.active(bool active, {super.key, String inactive = 'Inactive'})
+    : text = active ? 'Active' : inactive,
+      color = active ? Colors.green.shade800 : Colors.red.shade800;
+
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
