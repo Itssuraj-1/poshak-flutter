@@ -3,6 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/admin_colors.dart';
 import 'admin_dashboard_screen.dart';
 import 'admin_login_screen.dart';
+import 'admin_settings_screen.dart';
+import 'category_management_screen.dart';
+import 'coupon_management_screen.dart';
+import 'customer_management_screen.dart';
+import 'order_management_screen.dart';
+import 'payment_management_screen.dart';
+import 'product_management_screen.dart';
+import 'reports_screen.dart';
+import 'stock_management_screen.dart';
 
 class AdminShell extends StatefulWidget {
   const AdminShell({super.key});
@@ -14,21 +23,18 @@ class AdminShell extends StatefulWidget {
 class _AdminShellState extends State<AdminShell> {
   int _index = 0;
 
-  static const _items = <(IconData, String)>[
-    (Icons.dashboard_outlined, 'Dashboard'),
-    (Icons.inventory_2_outlined, 'Products'),
-    (Icons.category_outlined, 'Categories'),
-    (Icons.warehouse_outlined, 'Stock'),
-    (Icons.receipt_long_outlined, 'Orders'),
-    (Icons.people_outline, 'Customers'),
-    (Icons.bar_chart_outlined, 'Reports'),
+  static const _items = <(IconData, String, Widget)>[
+    (Icons.dashboard_outlined, 'Dashboard', AdminDashboardScreen()),
+    (Icons.inventory_2_outlined, 'Products', ProductManagementScreen()),
+    (Icons.category_outlined, 'Categories', CategoryManagementScreen()),
+    (Icons.warehouse_outlined, 'Stock', StockManagementScreen()),
+    (Icons.receipt_long_outlined, 'Orders', OrderManagementScreen()),
+    (Icons.people_outline, 'Customers', CustomerManagementScreen()),
+    (Icons.payments_outlined, 'Payments', PaymentManagementScreen()),
+    (Icons.discount_outlined, 'Coupons', CouponManagementScreen()),
+    (Icons.bar_chart_outlined, 'Reports', ReportsScreen()),
+    (Icons.settings_outlined, 'Settings', AdminSettingsScreen()),
   ];
-
-  Widget _page(int i) => switch (i) {
-    0 => const AdminDashboardScreen(),
-    // Steps 2–7 plug in here as each screen is built.
-    _ => _ComingSoon(title: _items[i].$2),
-  };
 
   void _logout() {
     Navigator.of(context).pushReplacement(
@@ -131,12 +137,13 @@ class _AdminShellState extends State<AdminShell> {
             drawer: wide ? null : Drawer(child: _sidebar(inDrawer: true)),
             body: wide
                 ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       SizedBox(width: 240, child: _sidebar(inDrawer: false)),
-                      Expanded(child: _page(_index)),
+                      Expanded(child: _items[_index].$3),
                     ],
                   )
-                : _page(_index),
+                : _items[_index].$3,
           ),
         );
       },
@@ -144,15 +151,3 @@ class _AdminShellState extends State<AdminShell> {
   }
 }
 
-class _ComingSoon extends StatelessWidget {
-  final String title;
-  const _ComingSoon({required this.title});
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Text(
-      '$title – coming soon',
-      style: const TextStyle(fontSize: 18, color: Colors.black54),
-    ),
-  );
-}
