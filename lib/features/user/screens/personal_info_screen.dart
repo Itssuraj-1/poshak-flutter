@@ -94,7 +94,7 @@ class PersonalInfoScreen extends StatelessWidget {
                 label: 'Address',
                 hint: 'Ward, municipality, district',
                 icon: Icons.location_on_outlined,
-                initialValue: 'Ward 3, Lazimpat, Kathmandu',
+                initialValue: 'Ward 7, Banepa, kavre',
               ),
               const SizedBox(height: 24),
               CustomButton(
