@@ -119,6 +119,14 @@ void main() {
       expect(store.profile.name, 'Poshak Admin');
     });
 
+    test('one code request is kept per email', () {
+      store.requestCode('new@p.com');
+      store.requestCode('NEW@p.com');
+      expect(store.codeRequests, ['new@p.com']);
+      store.removeCodeRequest('new@p.com');
+      expect(store.codeRequests, isEmpty);
+    });
+
     test('a coupon is valid through its expiry day', () {
       AdminCoupon expiring(DateTime d) =>
           AdminCoupon(id: 'x', code: 'X', percentOff: 5, expiresAt: d);

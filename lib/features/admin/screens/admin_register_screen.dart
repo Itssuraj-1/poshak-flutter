@@ -35,6 +35,16 @@ class _AdminRegisterScreenState extends State<AdminRegisterScreen> {
     }
   }
 
+  Future<void> _requestCode() async {
+    final email = await showDialog<String>(
+      context: context,
+      builder: (_) => const _RequestCodeDialog(),
+    );
+    if (email == null || !mounted) return;
+    AdminStore.instance.requestCode(email);
+    showMessage(context, 'Request sent. An admin will email the code to $email.');
+  }
+
   InputDecoration _decoration(String label, IconData icon) => InputDecoration(
     labelText: label,
     prefixIcon: Icon(icon),
@@ -99,7 +109,13 @@ class _AdminRegisterScreenState extends State<AdminRegisterScreen> {
         decoration: _decoration(
           'Registration code',
           Icons.key_outlined,
-        ).copyWith(helperText: 'Ask an existing admin for this code.'),
+        ).copyWith(
+          helperText: "Don't have one? Request it from an admin.",
+          suffixIcon: TextButton(
+            onPressed: _requestCode,
+            child: const Text('Request code'),
+          ),
+        ),
         validator: requiredText,
         onSaved: (v) => _code = v!.trim(),
       ),
@@ -109,4 +125,49 @@ class _AdminRegisterScreenState extends State<AdminRegisterScreen> {
       child: const Text('Already have an account? Login'),
     ),
   );
+}
+
+/// Asks for the email the code should be sent to, and pops with it.
+class _RequestCodeDialog extends StatelessWidget {
+  const _RequestCodeDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    var email = '';
+    return Form(
+      child: Builder(
+        builder: (context) {
+          void submit() {
+            final form = Form.of(context);
+            if (!form.validate()) return;
+            form.save();
+            Navigator.pop(context, email);
+          }
+
+          return AlertDialog(
+            title: const Text('Request registration code'),
+            content: TextFormField(
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Your email',
+                helperText: 'An admin will email the code here.',
+              ),
+              keyboardType: TextInputType.emailAddress,
+              validator: (v) =>
+                  v!.trim().contains('@') ? null : 'Enter a valid email',
+              onSaved: (v) => email = v!.trim(),
+              onFieldSubmitted: (_) => submit(),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancel'),
+              ),
+              AdminButton(label: 'Send Request', onPressed: submit),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
