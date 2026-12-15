@@ -176,6 +176,26 @@ void main() {
     expect(store.profile.name, 'Sita Rai');
   });
 
+  testWidgets('a code request reaches the admin settings list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: AdminLoginScreen()));
+    await tap(tester, find.text('Register as Admin'));
+    await tap(tester, find.text('Request code'));
+    await tester.enterText(field('Your email'), 'gita@poshak.com');
+    await tap(tester, find.text('Send Request'));
+    expect(find.textContaining('Request sent'), findsOneWidget);
+    expect(store.codeRequests, ['gita@poshak.com']);
+
+    await tester.pumpWidget(const SizedBox()); // drop the old route stack
+    await open(tester, 'Settings');
+    expect(find.text('gita@poshak.com'), findsOneWidget);
+    expect(find.text('Email code'), findsOneWidget);
+  });
+
   testWidgets('products: validates, adds, searches, edits and deletes', (
     tester,
   ) async {
