@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/admin_store.dart';
 import '../models/admin_models.dart';
@@ -18,6 +19,59 @@ class AdminSettingsScreen extends StatelessWidget {
       _PasswordForm(store),
       const SizedBox(height: 16),
       _StockAlertForm(store),
+      const SizedBox(height: 16),
+      _CodeRequests(store),
+    ],
+  );
+}
+
+/// People who asked for the registration code; the admin emails it to them.
+class _CodeRequests extends StatelessWidget {
+  final AdminStore store;
+  const _CodeRequests(this.store);
+
+  Future<void> _emailCode(BuildContext context, String email) async {
+    // Built by hand: Uri.queryParameters encodes spaces as '+', which mail apps show.
+    final subject = Uri.encodeComponent('Your Poshak admin registration code');
+    final body = Uri.encodeComponent(
+      'Hi,\n\nYour admin registration code is: ${AdminStore.registrationCode}\n\n'
+      'Enter it on the Register as Admin screen.',
+    );
+    final sent = await launchUrl(
+      Uri.parse('mailto:$email?subject=$subject&body=$body'),
+    );
+    if (!context.mounted) return;
+    if (sent) {
+      store.removeCodeRequest(email);
+    } else {
+      showMessage(context, 'No email app found on this device');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AdminSection.list(
+    title: 'Registration Code Requests',
+    empty: 'No pending requests.',
+    rows: [
+      for (final email in store.codeRequests)
+        ListTile(
+          leading: const Icon(Icons.mail_outline),
+          title: Text(email),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextButton(
+                onPressed: () => _emailCode(context, email),
+                child: const Text('Email code'),
+              ),
+              IconButton(
+                tooltip: 'Dismiss request',
+                icon: const Icon(Icons.close),
+                onPressed: () => store.removeCodeRequest(email),
+              ),
+            ],
+          ),
+        ),
     ],
   );
 }

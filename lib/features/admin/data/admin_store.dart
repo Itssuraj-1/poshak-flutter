@@ -273,6 +273,22 @@ class AdminStore extends ChangeNotifier {
     return null;
   }
 
+  /// Emails waiting for the registration code, oldest first.
+  // shortcut: kept in memory, so only admins on this device see requests; move to the server with accounts.
+  final List<String> codeRequests = [];
+
+  void requestCode(String email) {
+    final lower = email.toLowerCase();
+    if (codeRequests.any((e) => e.toLowerCase() == lower)) return;
+    codeRequests.add(email);
+    notifyListeners();
+  }
+
+  void removeCodeRequest(String email) {
+    codeRequests.remove(email);
+    notifyListeners();
+  }
+
   /// Returns false if another admin already uses the email.
   bool updateProfile(AdminProfile p) {
     final i = _accountIndex(p.email);
