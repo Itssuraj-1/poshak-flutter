@@ -33,6 +33,28 @@ The app covers the full shopping journey (browse, wishlist, cart, checkout, paym
 - Manage products, categories, stock, customers, orders, coupons and payments
 - Sales and order reports, and settings
 
+## Screenshots
+
+### Customer
+
+| Login | Home | Product Details |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/login.png" width="220"> | <img src="docs/screenshots/home.png" width="220"> | <img src="docs/screenshots/product-details.png" width="220"> |
+
+| Cart | Checkout | Payment |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/cart.png" width="220"> | <img src="docs/screenshots/checkout.png" width="220"> | <img src="docs/screenshots/payment.png" width="220"> |
+
+| Notifications |
+|:---:|
+| <img src="docs/screenshots/notifications.png" width="220"> |
+
+### Admin
+
+| Admin Dashboard | Admin Panel |
+|:---:|:---:|
+| <img src="docs/screenshots/admin-dashboard.png" width="220"> | <img src="docs/screenshots/admin-panel.png" width="220"> |
+
 ## Tech Stack
 
 - Flutter and Dart
@@ -55,8 +77,7 @@ flutter run
 ```
 
 ### Admin access
-Open the app, then tap **Login as Admin** on the Login screen.
-Admin credentials: _add the demo email and password here_
+Open the app, then tap **Login as Admin** on the Login screen. Ask the team for the demo admin credentials.
 
 ## Project Structure
 
@@ -109,10 +130,6 @@ git push
 ```
 
 Use `git add lib`, not `git add .`, so auto-generated platform files (`linux/`, `macos/`, `windows/`) stay out of your commits.
-
-## Screenshots
-
-_Add screenshots of Login, Home, Product Details, Cart, Checkout, Order Tracking, Notifications and the Admin Dashboard here._
 
 ## Status
 
