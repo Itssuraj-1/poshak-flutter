@@ -5,6 +5,8 @@ import 'package:poshak_flutter/features/cart/screens/cart_screen.dart';
 import 'package:poshak_flutter/features/cart/widgets/cart_item_tile.dart';
 import 'package:poshak_flutter/features/products/model/trending_cloth_model.dart';
 import 'package:poshak_flutter/features/products/controller/product_detail_controller.dart';
+import 'package:poshak_flutter/features/user/screens/order/checkout_screen.dart';
+import 'package:poshak_flutter/features/wishlist/controller/wishlist_controller.dart';
 
 class ProductDetailScreen extends GetView<ProductDetailController> {
   final TrendingClothModel cloth;
@@ -23,6 +25,7 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
     ];
     // Same order as `colors` above; shown in the cart.
     const colorNames = ['Beige', 'Peach', 'Coral', 'Black'];
+    final wishlistController = Get.find<WishlistController>();
 
     return Scaffold(
       backgroundColor: const Color(0xFFFFFBF7),
@@ -49,10 +52,25 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
                           ),
                           Row(
                             children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(Icons.favorite_border),
-                              ),
+                              Obx(() {
+                                final isFavorite = wishlistController
+                                    .isInWishlist(cloth);
+                                return IconButton(
+                                  onPressed: () async {
+                                    await wishlistController.toggleWishlist(
+                                      cloth,
+                                    );
+                                  },
+                                  icon: Icon(
+                                    isFavorite
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    color: isFavorite
+                                        ? Colors.red
+                                        : Colors.grey,
+                                  ),
+                                );
+                              }),
                               IconButton(
                                 onPressed: () {},
                                 icon: const Icon(Icons.share_outlined),
@@ -365,7 +383,9 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
 
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Get.to(CheckoutScreen());
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFF1E5D8),
                         foregroundColor: primaryColor,
