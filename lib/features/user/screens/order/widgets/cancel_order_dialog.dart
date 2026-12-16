@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:poshak_flutter/features/notification/controller/notification_controller.dart';
+import 'package:poshak_flutter/features/notification/model/notification_model.dart';
 
 import 'order_widgets.dart';
 
@@ -83,6 +85,15 @@ Future<void> showCancelOrderDialog(
                 ),
                 onPressed: () {
                   Navigator.pop(dialogContext);
+
+                  // Notify the customer that the order was cancelled.
+                  NotificationController.instance.addNotification(
+                    type: NotificationType.status,
+                    title: 'Order Cancelled',
+                    message:
+                        'Your order has been cancelled. Reason: $selectedReason.',
+                  );
+
                   onConfirm(selectedReason);
                 },
                 child: const Text('Cancel Order'),
