@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:poshak_flutter/features/notification/controller/notification_controller.dart';
+import 'package:poshak_flutter/features/notification/model/notification_model.dart';
 
 import 'widgets/order_widgets.dart';
 
@@ -100,6 +102,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // CONFIRM PAYMENT
 
   void confirmPayment() {
+    // Create notifications for the real events.
+    final notifications = NotificationController.instance;
+
+    if (selectedPayment != 'Cash On Delivery') {
+      notifications.addNotification(
+        type: NotificationType.payment,
+        title: 'Payment Received',
+        message:
+            'We received your payment of Rs. ${widget.totalAmount} via $selectedPayment.',
+      );
+    }
+
+    notifications.addNotification(
+      type: NotificationType.order,
+      title: 'Order Confirmed',
+      message: selectedPayment == 'Cash On Delivery'
+          ? 'Your order of Rs. ${widget.totalAmount} has been placed. Pay on delivery.'
+          : 'Your order of Rs. ${widget.totalAmount} has been placed successfully.',
+    );
+
     showDialog(
       context: context,
 
