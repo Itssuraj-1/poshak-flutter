@@ -2,6 +2,10 @@ import 'package:get/get.dart';
 import '../model/notification_model.dart';
 
 class NotificationController extends GetxController {
+  /// Shortcut so any screen can reach the shared controller.
+  static NotificationController get instance =>
+      Get.put(NotificationController(), permanent: true);
+
   final filters = ['All', 'Orders', 'Payments', 'Offers'];
   final selectedFilter = 'All'.obs;
 
@@ -77,6 +81,24 @@ class NotificationController extends GetxController {
   int get unreadCount => notifications.where((n) => !n.isRead).length;
 
   void setFilter(String filter) => selectedFilter.value = filter;
+
+  /// Called by other screens when something happens (payment, order, etc.).
+  void addNotification({
+    required NotificationType type,
+    required String title,
+    required String message,
+  }) {
+    notifications.insert(
+      0,
+      NotificationModel(
+        id: DateTime.now().millisecondsSinceEpoch,
+        type: type,
+        title: title,
+        message: message,
+        time: 'Just now',
+      ),
+    );
+  }
 
   void markAsRead(NotificationModel item) {
     item.isRead = true;
