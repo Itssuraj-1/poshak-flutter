@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:poshak_flutter/features/notification/controller/notification_controller.dart';
+import 'package:poshak_flutter/features/notification/model/notification_model.dart';
 
 import '../models/admin_models.dart';
 import '../theme/admin_colors.dart';
@@ -43,7 +45,18 @@ class AdminOrderDetailScreen extends StatelessWidget {
                       for (final s in OrderStatus.values)
                         DropdownMenuItem(value: s, child: Text(s.label)),
                     ],
-                    onChanged: (s) => store.setOrderStatus(orderId, s!),
+                    onChanged: (s) {
+                      if (s == null || s == order.status) return;
+
+                      store.setOrderStatus(orderId, s);
+
+                      // Tell the customer about the status change.
+                      NotificationController.instance.addNotification(
+                        type: NotificationType.status,
+                        title: 'Order ${s.label}',
+                        message: 'Your order $orderId is now ${s.label}.',
+                      );
+                    },
                   ),
                 ),
               ],
